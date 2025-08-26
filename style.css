@@ -1,0 +1,111 @@
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden; /* Prevent scrolling */
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background-image: url('photo.jpg');
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center center;
+  height: 100%;
+}
+
+.main_box {
+  display: flex;
+}
+
+.btn_one {
+  background-color: #1db954;
+  padding: 12px 16px;
+  border: none;
+  cursor: pointer;
+}
+
+.sidebar_menu {
+  width: 250px;
+  background: rgba(30, 30, 30, 0.95); /* Dark semi-transparent background */
+  color: #fff; /* White text */
+  height: 100vh;
+  position: fixed;
+  left: -250px;
+  transition: 0.3s;
+}
+
+#check:checked ~ .sidebar_menu {
+  left: 0;
+}
+
+.logo {
+  padding: 16px;
+  text-align: center;
+  background-color: #1db954;
+}
+
+.logo a {
+  color: #fff; /* White logo text */
+  text-decoration: none;
+  font-size: 24px;
+}
+
+.btn_two {
+  text-align: right;
+  padding: 12px 16px;
+}
+
+.btn_two label {
+  cursor: pointer;
+}
+
+.menu {
+  padding: 16px;
+}
+
+.menu ul {
+  list-style: none;
+  padding: 0;
+}
+
+.menu li {
+  padding: 12px 0;
+}
+
+.menu li i {
+  margin-right: 8px;
+}
+
+.menu li a {
+  color: #fff; /* White menu text and icons */
+  text-decoration: none;
+}
+
+.social_media {
+  position: absolute;
+  bottom: 20px;
+  display: grid;
+  left: 16px;
+}
+
+.social_media ul {
+  list-style: none;
+  padding: 0;
+  display: -ms-grid;
+}
+
+.social_media li {
+  margin-right: 12px;
+}
+
+.social_media a {
+  color: #fff; /* White social icons */
+  text-decoration: none;
+}
+
+.main_content {
+  /* Remove any margin or padding that could cause scrollbars */
+  margin: 0;
+  padding: 0;
+}
