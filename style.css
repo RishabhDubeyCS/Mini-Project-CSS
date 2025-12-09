@@ -1,111 +1,204 @@
-html, body {
-  height: 100%;
-  margin: 0;
-  padding: 0;
-  overflow: hidden; /* Prevent scrolling */
-}
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+        text-decoration: none;
+        list-style: none;
+      }
 
-body {
-  font-family: "Poppins", sans-serif;
-  background-image: url('photo.jpg');
-  background-size: cover;
-  background-repeat: no-repeat;
-  background-position: center center;
-  height: 100%;
-}
+      body {
+        height: 100vh;
+        width: 100%;
+        background-color: #f0f2f5;
+        overflow-x: hidden; /* Prevent horizontal scroll */
+      }
 
-.main_box {
-  display: flex;
-}
+      /* --- 2. MAIN CONTENT (HERO SECTION) --- */
+      .main_content {
+        position: relative;
+        width: 100%;
+        height: 100vh;
+        transition: all 0.5s ease;
+      }
 
-.btn_one {
-  background-color: #1db954;
-  padding: 12px 16px;
-  border: none;
-  cursor: pointer;
-}
+      /* Making the image a full-screen background */
+      .main_content img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover; /* Ensures image covers screen without stretching */
+        filter: brightness(0.7); /* Darken image slightly so text pops */
+      }
 
-.sidebar_menu {
-  width: 250px;
-  background: rgba(30, 30, 30, 0.95); /* Dark semi-transparent background */
-  color: #fff; /* White text */
-  height: 100vh;
-  position: fixed;
-  left: -250px;
-  transition: 0.3s;
-}
+      /* Optional: Add some text over the image */
+      .hero_text {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        text-align: center;
+        color: white;
+        z-index: 1;
+      }
 
-#check:checked ~ .sidebar_menu {
-  left: 0;
-}
+      .hero_text h1 {
+        font-size: 4rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+        text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+      }
+      
+      .hero_text p {
+        font-size: 1.2rem;
+        font-weight: 300;
+        letter-spacing: 2px;
+      }
 
-.logo {
-  padding: 16px;
-  text-align: center;
-  background-color: #1db954;
-}
+      /* --- 3. SIDEBAR LOGIC (THE CHECKBOX HACK) --- */
+      #check {
+        display: none; /* Hide the actual checkbox */
+      }
 
-.logo a {
-  color: #fff; /* White logo text */
-  text-decoration: none;
-  font-size: 24px;
-}
+      /* --- 4. HAMBURGER BUTTON (OPEN) --- */
+      .btn_one {
+        position: absolute;
+        top: 25px;
+        left: 25px;
+        z-index: 100; /* Ensure it stays on top */
+        cursor: pointer;
+        background: rgba(255, 255, 255, 0.2);
+        padding: 10px 15px;
+        border-radius: 8px;
+        backdrop-filter: blur(5px);
+        transition: all 0.3s ease;
+      }
 
-.btn_two {
-  text-align: right;
-  padding: 12px 16px;
-}
+      .btn_one:hover {
+        background: rgba(255, 255, 255, 0.4);
+        transform: scale(1.1);
+      }
 
-.btn_two label {
-  cursor: pointer;
-}
+      .btn_one i {
+        font-size: 24px;
+        color: white;
+      }
 
-.menu {
-  padding: 16px;
-}
+      /* --- 5. SIDEBAR MENU DESIGN --- */
+      .sidebar_menu {
+        position: fixed;
+        left: -300px; /* Hidden by default */
+        top: 0;
+        height: 100%;
+        width: 300px;
+        background: linear-gradient(145deg, #1e293b, #0f172a); /* Modern Dark Blue/Grey */
+        box-shadow: 5px 0 15px rgba(0, 0, 0, 0.3);
+        transition: all 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55); /* Bouncy effect */
+        z-index: 999;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between; /* Spreads content out */
+        padding: 20px 0;
+      }
 
-.menu ul {
-  list-style: none;
-  padding: 0;
-}
+      /* LOGO */
+      .logo {
+        text-align: center;
+        margin: 20px 0 40px 0;
+      }
+      .logo a {
+        color: #fff;
+        font-size: 24px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+      }
 
-.menu li {
-  padding: 12px 0;
-}
+      /* CLOSE BUTTON */
+      .btn_two {
+        position: absolute;
+        top: 20px;
+        right: 25px;
+        cursor: pointer;
+        font-size: 24px;
+        color: #94a3b8;
+        transition: 0.3s;
+      }
+      .btn_two:hover {
+        color: #fff;
+        transform: rotate(90deg); /* Rotate effect on hover */
+      }
 
-.menu li i {
-  margin-right: 8px;
-}
+      /* MENU ITEMS */
+      .menu {
+        width: 100%;
+        padding-left: 20px;
+      }
 
-.menu li a {
-  color: #fff; /* White menu text and icons */
-  text-decoration: none;
-}
+      .menu li {
+        margin: 15px 0;
+        transition: 0.3s;
+      }
 
-.social_media {
-  position: absolute;
-  bottom: 20px;
-  display: grid;
-  left: 16px;
-}
+      .menu li a {
+        color: #94a3b8;
+        font-size: 16px;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        padding: 10px 20px;
+        border-top-left-radius: 25px;
+        border-bottom-left-radius: 25px;
+        transition: 0.3s;
+      }
 
-.social_media ul {
-  list-style: none;
-  padding: 0;
-  display: -ms-grid;
-}
+      .menu li i {
+        margin-right: 15px;
+        font-size: 18px;
+        width: 25px;
+        text-align: center;
+      }
 
-.social_media li {
-  margin-right: 12px;
-}
+      /* Hover Effects for Menu */
+      .menu li:hover a {
+        background: #fff;
+        color: #1e293b;
+        transform: translateX(10px); 
+        box-shadow: -5px 5px 10px rgba(0,0,0,0.2);
+      }
 
-.social_media a {
-  color: #fff; /* White social icons */
-  text-decoration: none;
-}
+      /* SOCIAL MEDIA ICONS */
+      .social_media {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 20px;
+      }
 
-.main_content {
-  /* Remove any margin or padding that could cause scrollbars */
-  margin: 0;
-  padding: 0;
-}
+      .social_media ul {
+        display: flex;
+        gap: 15px;
+      }
+
+      .social_media a i {
+        font-size: 20px;
+        color: #94a3b8;
+        transition: 0.3s;
+        padding: 10px;
+        background: rgba(255,255,255,0.05);
+        border-radius: 50%;
+      }
+
+      .social_media a:hover i {
+        color: #fff;
+        background: #3b82f6; /* Blue highlight */
+        transform: translateY(-5px);
+      }
+
+
+      #check:checked ~ .sidebar_menu {
+        left: 0;
+      }
+
+      /* Optional: Push main content when sidebar opens (Desktop feel) */
+      /* #check:checked ~ .main_content {
+        margin-left: 300px; 
+      } */
